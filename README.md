@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿# CloudServe Support Engine
 
 A capstone-ready support system built from `D:\FDE\Capstone_Pack`, now upgraded to support:
@@ -206,3 +207,7 @@ So your normal workflow is:
 2. tune prompts and routing,
 3. switch `.env` provider and model settings,
 4. rerun the same API and harness commands.
+=======
+# FDE_Capstone
+Final capstone project
+>>>>>>> a81741acef7870417913906452f5c5ca3c1e2169
