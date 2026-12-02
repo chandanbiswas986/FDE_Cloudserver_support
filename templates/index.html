@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ project_name }}</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <h1>{{ project_name }}</h1>
+      <p>LLM-powered support triage, grounded response generation, and guardrailed escalation workflow.</p>
+    </div>
+    <div class="status-card">
+      <div><strong>Run ID:</strong> {{ health.run_id }}</div>
+      <div><strong>LLM enabled:</strong> {{ health.llm_enabled }}</div>
+      <div><strong>Provider:</strong> {{ health.llm_provider }}</div>
+      <div><strong>Model:</strong> {{ health.llm_model }}</div>
+      <div><strong>Threshold:</strong> {{ '%.2f'|format(health.route_threshold) }}</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-left">
+      <h2>Ticket Input</h2>
+
+      <div class="inline-row mode-row">
+        <label>
+          Input mode
+          <select id="input-mode-select">
+            <option value="dataset">dataset ticket</option>
+            <option value="manual">manual input</option>
+          </select>
+        </label>
+        <label>
+          Dataset
+          <select id="dataset-select">
+            <option value="validation" {% if default_dataset == 'validation' %}selected{% endif %}>validation</option>
+            <option value="development" {% if default_dataset == 'development' %}selected{% endif %}>development</option>
+          </select>
+        </label>
+        <label>
+          Sample ticket
+          <select id="sample-select"></select>
+        </label>
+        <button id="load-sample-btn" type="button">Load Sample</button>
+      </div>
+
+      <p id="mode-note" class="mode-note">
+        Dataset mode locks the ticket fields to the selected sample. Switch to manual input to edit ticket parameters and body.
+      </p>
+
+      <form id="ticket-form">
+        <div class="grid-two">
+          <label>Ticket ID<input name="ticket_id" value="UI-TEST-001" /></label>
+          <label>Channel
+            <select name="channel">
+              <option>chat</option>
+              <option>email</option>
+              <option>docs_comment</option>
+              <option>forum</option>
+            </select>
+          </label>
+          <label>Customer ID<input name="customer_id" value="CUST-UI" /></label>
+          <label>Customer Name<input name="customer_name" value="UI Tester" /></label>
+          <label>Tier
+            <select name="customer_tier">
+              <option>enterprise</option>
+              <option selected>business</option>
+              <option>standard</option>
+            </select>
+          </label>
+          <label>Region
+            <select name="customer_region">
+              <option>north_america</option>
+              <option>europe</option>
+              <option selected>asia_pacific</option>
+              <option>latin_america</option>
+            </select>
+          </label>
+          <label>Language fluency
+            <select name="language_fluency">
+              <option selected>fluent</option>
+              <option>non_fluent</option>
+            </select>
+          </label>
+          <label>Received at<input name="received_at" value="2026-12-02T10:00:00Z" /></label>
+        </div>
+        <label>Subject<input name="subject" value="" /></label>
+        <label>Body<textarea name="body" rows="10">Our requests keep returning 429 after a traffic spike. Are limits per key or per organisation?</textarea></label>
+        <div class="button-row">
+          <button type="submit">Process Ticket</button>
+          <button type="button" id="reset-btn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel panel-right">
+      <h2>Result</h2>
+      <div id="result-status" class="result-status">Submit a ticket to see classification, retrieval, routing, and response details.</div>
+      <div class="result-grid">
+        <article>
+          <h3>Classification</h3>
+          <pre id="classification-box"></pre>
+        </article>
+        <article>
+          <h3>Route</h3>
+          <pre id="route-box"></pre>
+        </article>
+        <article>
+          <h3>Retrieved Passages</h3>
+          <pre id="retrieval-box"></pre>
+        </article>
+        <article>
+          <h3>Guardrails</h3>
+          <pre id="guardrails-box"></pre>
+        </article>
+      </div>
+      <article class="response-card">
+        <h3>Customer Response</h3>
+        <pre id="response-box"></pre>
+      </article>
+      <article class="response-card">
+        <h3>Handoff Summary</h3>
+        <pre id="handoff-box"></pre>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

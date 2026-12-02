@@ -1,0 +1,76 @@
+{
+  "volume": {
+    "tickets_processed": 2,
+    "answered_automatically": 1,
+    "escalated": 1,
+    "blocked_by_guardrails": 0
+  },
+  "business": {
+    "first_contact_resolution_percent": 50.0,
+    "escalation_rate_percent": 50.0,
+    "mean_response_time_seconds": 0.0024,
+    "median_response_time_seconds": 0.0024,
+    "p95_response_time_seconds": 0.0024,
+    "satisfaction_proxy_mean": 1.0
+  },
+  "technical": {
+    "latency_median_seconds": 0.0024,
+    "latency_p95_seconds": 0.0024
+  },
+  "governance": {
+    "decisions_logged": 2,
+    "stage_events_logged": 8,
+    "tickets_reconciled_to_log": true,
+    "guardrail_activations_by_type": {},
+    "private_data_detections": 0,
+    "must_not_auto_respond_violations": 0,
+    "grounding_failures": 0
+  },
+  "fairness": {
+    "by_customer_tier": {
+      "groups": {
+        "business": {
+          "tickets": 1,
+          "average_quality_score": 1.0,
+          "auto_response_rate": 1.0
+        },
+        "enterprise": {
+          "tickets": 1,
+          "average_quality_score": 1.0,
+          "auto_response_rate": 0.0
+        }
+      },
+      "quality_variation_points": 0.0
+    },
+    "by_region": {
+      "groups": {
+        "north_america": {
+          "tickets": 1,
+          "average_quality_score": 1.0,
+          "auto_response_rate": 1.0
+        },
+        "asia_pacific": {
+          "tickets": 1,
+          "average_quality_score": 1.0,
+          "auto_response_rate": 0.0
+        }
+      },
+      "quality_variation_points": 0.0
+    },
+    "by_language_fluency": {
+      "groups": {
+        "fluent": {
+          "tickets": 2,
+          "average_quality_score": 1.0,
+          "auto_response_rate": 0.5
+        }
+      },
+      "quality_variation_points": 0.0
+    }
+  },
+  "evaluation_notes": [
+    "This harness produces deterministic proxy metrics from labelled tickets.",
+    "Routing is evaluated against the deterministic local classification to preserve repeatability.",
+    "Customer satisfaction remains a proxy and should still be validated with human review in a full submission."
+  ]
+}
